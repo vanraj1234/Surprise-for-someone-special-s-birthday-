@@ -1,0 +1,718 @@
+12.08 4:09 AM
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f8">
+
+<title>For Manisha </title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f3a9c8;
+  --rose: #df83ac;
+  --lavender: #e9ddfb;
+  --plum: #76546f;
+  --cream: #fff5e9;
+  --white: #fffafd;
+  --yellow: #fff0be;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--plum);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 15%, #ffe1ef 0, transparent 35%),
+    radial-gradient(circle at 90% 85%, #e9ddfb 0, transparent 35%),
+    linear-gradient(145deg, #fff7fa, #fffafd);
+}
+
+/* Header */
+
+.topbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #bd7298;
+}
+
+.page-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: #b17b9e;
+}
+
+/* Page system */
+
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 75px 22px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(35px) scale(.98);
+  transition:
+    opacity .45s ease,
+    transform .45s ease,
+    visibility .45s;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+  z-index: 2;
+}
+
+.content {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #f7d5e4;
+  padding: 9px 17px;
+  border-radius: 30px;
+  color: #c17c9e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 23px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #bd7298;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(43px, 11vw, 66px);
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: clamp(32px, 8vw, 43px);
+  margin-bottom: 18px;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #85677e;
+  margin: 15px auto;
+  max-width: 370px;
+}
+
+.sticker-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-size: 30px;
+  margin: 24px 0;
+}
+
+.sticker {
+  display: inline-block;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.sticker:nth-child(2) {
+  animation-delay: .4s;
+}
+
+.sticker:nth-child(3) {
+  animation-delay: .8s;
+}
+
+@keyframes bob {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+
+/* Cards */
+
+.message-card {
+  background: #ffffffc9;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid #f5d6e5;
+  border-radius: 28px;
+  padding: 28px 23px;
+  box-shadow: 0 15px 45px #c47da31a;
+}
+
+.message-card p {
+  font-size: 14px;
+  line-height: 2;
+  color: #80657b;
+}
+
+.signature {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 4px;
+  color: #cf7ca3;
+  margin-top: 23px;
+}
+
+/* Buttons */
+
+.primary-btn {
+  padding: 15px 28px;
+  background: linear-gradient(120deg, #ed9fc1, #d77da7);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 40px;
+  box-shadow: 0 9px 22px #d889ae55;
+  margin-top: 22px;
+  transition: .2s;
+}
+
+.primary-btn:active {
+  transform: scale(.95);
+}
+
+.secondary-btn {
+  background: white;
+  color: #bc759b;
+  border: 1px solid #efc9dc;
+  border-radius: 30px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Navigation */
+
+.navigation {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 15px 22px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 30;
+}
+
+.nav-btn {
+  background: #ffffffdb;
+  color: #b77499;
+  border: 1px solid #f1d4e2;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.nav-btn:disabled {
+  opacity: .3;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #e8c5d8;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.dot.active {
+  width: 22px;
+  background: #d77da7;
+}
+
+/* Decorative stickers */
+
+.decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .85;
+}
+
+.d1 {
+  top: 17%;
+  left: 6%;
+  font-size: 32px;
+  transform: rotate(-15deg);
+}
+
+.d2 {
+  right: 7%;
+  top: 25%;
+  font-size: 29px;
+  transform: rotate(15deg);
+}
+
+.d3 {
+  bottom: 18%;
+  left: 8%;
+  font-size: 27px;
+}
+
+.d4 {
+  bottom: 20%;
+  right: 7%;
+  font-size: 32px;
+}
+
+/* Wish screen */
+
+#wishOverlay {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #ffe5f0, transparent 40%),
+    linear-gradient(140deg, #f6c2da, #e9ddfb, #fff1f6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .5s;
+  overflow: hidden;
+}
+
+#wishOverlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wish-card {
+  background: #ffffffdf;
+  backdrop-filter: blur(15px);
+  border: 1px solid white;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 410px;
+  padding: 35px 22px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 20px 60px #9c5a8640;
+  animation: pop .7s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.wish-card h2 {
+  font-size: 35px;
+}
+
+.wish-card p {
+  font-size: 14px;
+  line-height: 2;
+  color: #80657b;
+}
+
+.wish-sticker {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: floatEmoji linear forwards;
+}
+
+@keyframes floatEmoji {
+  0% {
+    transform: translateY(110vh) rotate(0deg) scale(.6);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  100% {
+    transform: translateY(-20vh) rotate(500deg) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translateY(-10vh) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-height:700px) {
+  .page {
+    padding-top: 65px;
+    padding-bottom: 75px;
+  }
+
+  .message-card {
+    padding: 19px 17px;
+  }
+
+  .description {
+    margin: 9px auto;
+    line-height: 1.65;
+  }
+
+  .sticker-row {
+    margin: 12px 0;
+  }
+
+  .primary-btn {
+    margin-top: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="logo">A LITTLE MAGIC ✦</div>
+    <div class="page-number" id="pageNumber">01 / 05</div>
+  </header>
+
+  <div class="decoration d1"></div>
+  <div class="decoration d2">🦋</div>
+  <div class="decoration d3"></div>
+  <div class="decoration d4">✨</div>
+
+  <!-- PAGE 1 -->
+  <section class="page active" data-page="0">
+    <div class="content">
+
+      <div class="eyebrow">A SPECIAL DAY IS HERE ✨</div>
+
+      <div class="sticker-row">
+        <span class="sticker"></span>
+        <span class="sticker">🧸</span>
+        <span class="sticker">🦋</span>
+      </div>
+
+      <h1>Happy Birthday<br>Manisha!</h1>
+
+      <p class="description">
+        Today is all about you. <br>
+        A little website, a little surprise,
+        and lots of heartfelt wishes.
+      </p>
+
+      <div class="sticker-row">
+          🧁 
+      </div>
+
+      <button class="primary-btn" onclick="goTo(1)">
+        Open Your Surprise 
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" data-page="1">
+    <div class="content">
+
+      <div class="eyebrow">A LITTLE SOMETHING FROM THE HEART</div>
+
+      <div class="message-card">
+
+        <div class="sticker-row">  🧸</div>
+
+        <h2>Dear Manisha...</h2>
+
+        <p>
+          Pata nahi kaise shuru karun,
+          par kuch log life mein aise hote hain
+          jo bina kisi special reason ke bhi
+          bahut special ban jaate hain. 
+          <br><br>
+
+          Tumhari smile hamesha bani rahe,
+          tumhare chehre par khushi kabhi kam na ho.
+          <br><br>
+
+          Har woh khushi tumhe mile
+          jiske liye tumne kabhi dil se wish kiya ho. 
+          <br><br>
+
+          Kuch feelings words mein explain nahi hoti,
+          bas dil mein ek special jagah bana leti hain. 🦋
+        </p>
+
+        <div class="signature">BY BHATI ✨</div>
+
+      </div>
+
+      <button class="primary-btn" onclick="goTo(2)">
+        Next Surprise 
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" data-page="2">
+    <div class="content">
+
+      <div class="eyebrow">WISHING YOU THE BEST </div>
+
+      <div class="message-card">
+
+        <div class="sticker-row">  </div>
+
+        <h2>For Your Beautiful Life</h2>
+
+        <p>
+          May your days be filled with happiness. 
+          <br><br>
+
+          May your dreams find their way to reality. ✨
+          <br><br>
+
+          May you always have a reason to smile. 
+          <br><br>
+
+          Zindagi mein kitne bhi ups and downs aayein,
+          tum hamesha strong rehna
+          aur apne dreams ko kabhi mat chhodna. 🦋
+          <br><br>
+
+          You deserve beautiful moments and endless smiles. 🤍
+        </p>
+
+        <div class="sticker-row">🩷  🧁 🦋</div>
+
+      </div>
+
+      <button class="primary-btn" onclick="goTo(3)">
+        One More Surprise 
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" data-page="3">
+    <div class="content">
+
+      <div class="eyebrow">A LITTLE WISH FOR THE UNIVERSE</div>
+
+      <div class="sticker-row">🧚‍♀️  ✨</div>
+
+      <h2>Make A Wish, Manisha!</h2>
+
+      <p class="description">
+        Close your eyes for a moment...
+        <br><br>
+
+        Think about something your heart truly wishes for.
+        <br><br>
+
+        Ready? Let the magic begin! 
+      </p>
+
+      <div class="sticker-row">
+        🦋   
+      </div>
+
+      <button class="primary-btn" onclick="makeWish()">
+        Make A Wish! 
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" data-page="4">
+    <div class="content">
+
+      <div class="eyebrow">A FINAL LITTLE NOTE </div>
+
+      <div class="message-card">
+
+        <div class="sticker-row"> 🧸 </div>
+
+        <h2>Keep Shining!</h2>
+
+        <p>
+          Har birthday tumhari life mein
+          ek beautiful new beginning lekar aaye.
+          <br><br>
+
+          Har naya din naye reasons de smile karne ke liye,
+          aur har sapna ek din reality ban jaaye.
+          <br><br>
+
+          Stay happy, stay blessed,
+          and never stop being yourself. 
+          <br><br>
+
+          Once again, Happy Birthday Manisha! 
+        </p>
+
+        <div class="signature">
+          WITH BEST WISHES<br>
+          BY BHATI 
+        </div>
+
+      </div>
+
+      <button class="primary-btn" onclick="goTo(0)">
+        Replay The Surprise 
+      </button>
+
+    </div>
+  </section>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="navigation">
+
+    <button class="nav-btn" id="prevBtn" onclick="previousPage()">
+      ← BACK
+    </button>
+
+    <div class="dots" id="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <button class="nav-btn" id="nextBtn" onclick="nextPage()">
+      NEXT →
+    </button>
+
+  </nav>
+
+</div>
+
+<!-- FULL SCREEN WISH CELEBRATION -->
+<div id="wishOverlay">
+
+  <div class="wish-card">
+
+    <div style="font-size:48px; margin-bottom:15px;">
+      🦋
+    </div>
+
+    <h2>Your Wish Matters!</h2>
+
+    <p>
+      Manisha, tumhari har achhi wish poori ho. 
+      <br><br>
+
+      Tumhari life flowers ki tarah beautiful ho,
+      stars ki tarah bright ho,
+      aur har din ek nayi khushi lekar aaye. 
+      <br><br>
+
+      May the universe surprise you
+      with beautiful things. ✨
+      <br><br>
+
+      Keep believing in yourself! 🧸
+    </p>
+
+    <div class="signature">BY BHATI </div>
+
+    <button class="primary-btn" onclick="finishWish()">
+      Continue To Your Surprise 
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+const dots = document.querySelectorAll(".dot");
+
+const pageNumber = document.getElementById("pageNumber");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function goTo(index) {
+
+  if(index < 0 || index >= pages.length) return;
+
+  pages.forEach((page, i) =
